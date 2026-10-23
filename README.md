@@ -53,3 +53,11 @@ python "S21.核心基因-成分对应.py"
 本次上传收录 S1–S21 的脚本、配套表格、结果图、Cytoscape 会话、布局说明及研究说明。缓存目录 `cashe/`、Python 缓存、论文 HTML、测试报告、参考模板、旧失眠检索文件和可由 S20b 生成的 KEGG 底图 / XML 未收录。
 
 上传前检查了 Python 脚本语法，并逐文件核对复制内容；未重新执行联网采集、Cytoscape 绘图或 R 富集分析。案例结果说明见原始研究说明。
+
+## 许可证
+
+除另有说明外，本项目贡献者拥有权利的原创代码、文档及图表采用 [Creative Commons Attribution 4.0 International（CC BY 4.0）](https://creativecommons.org/licenses/by/4.0/) 许可。许可全文见 [LICENSE](LICENSE)。
+
+使用或分发上述材料时，请保留作者及贡献者的署名和已有版权声明，注明 [NP-Agent 仓库](https://github.com/datahub-org-cn/NP-Agent)及许可证链接，并标明所作修改。
+
+第三方数据库内容、软件依赖及其他第三方材料仍受各自的许可证或使用条款约束；本项目的许可不授予超出项目贡献者所拥有权利范围的权限。
