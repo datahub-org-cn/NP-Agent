@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-S14.合并疾病GeneSymbol.py
+S14.merge_disease_gene_symbols.py
 =========================
 合并 Open Targets Platform（S13.疾病靶点.xlsx）与 GeneCards（S14.GeneCards.csv，
 手动下载）的疾病靶点 Gene symbol 并去重，生成最终纳入的疾病靶点基因表。
@@ -18,7 +18,7 @@ S14.合并疾病GeneSymbol.py
     S14.全部疾病GeneSymbol-纳入.xlsx
     (工作表: GeneSymbol汇总[去重] / 来源统计)
 
-用法: python S14.合并疾病GeneSymbol.py
+用法: python S14.merge_disease_gene_symbols.py
 """
 import csv
 import os

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-S6.获取药物级靶点_HERB.py
+S6.fetch_herb_drug_targets.py
 ========================
 从 HERB 数据库获取复方中每味药的【药物级靶点】(herb_target)。
 HERB 药物详情接口: detail_api(key_id=HERBxxxxxx, label=Herb) -> herb_target
@@ -8,7 +8,7 @@ HERB 药物详情接口: detail_api(key_id=HERBxxxxxx, label=Herb) -> herb_targe
 输入: S1复方表.xlsx (中文标准名 / 中文别名, 别名用于兜底搜索)
 输出: S6.药物级靶点_HERB.xlsx (工作表: 药物汇总 / 靶点明细)
 
-用法: python S6.获取药物级靶点_HERB.py
+用法: python S6.fetch_herb_drug_targets.py
 """
 import json
 import os

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-S9.补全GeneSymbol_成分级TCMSP.py
+S9.complete_tcmsp_ingredient_gene_symbols.py
 ===============================
 为 S7.成分级靶点_TCMSP.xlsx 补全 Gene symbol（与 S8 同一套 TCMSP 靶点名映射）。
 
@@ -12,7 +12,7 @@ S9.补全GeneSymbol_成分级TCMSP.py
 输出: S9.成分级靶点_TCMSP-补全GeneSymbol.xlsx
       (工作表: 基因映射汇总 / 靶点明细[含Gene symbol])
 
-用法: python S9.补全GeneSymbol_成分级TCMSP.py
+用法: python S9.complete_tcmsp_ingredient_gene_symbols.py
 """
 import json
 import os

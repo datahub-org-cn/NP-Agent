@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-S17.调用Cytoscape绘制中药复方调控网络.py
+S17.plot_herbal_formula_network_cytoscape.py
 =========================================
 通过 Cytoscape cyREST (http://127.0.0.1:1234) 绘制"中药复方调控网络"：
     药物 -> 成分 -> 核心靶点 -> 疾病
@@ -22,7 +22,7 @@ S17.调用Cytoscape绘制中药复方调控网络.py
     5. 通过 Cytoscape 视图接口导出高分辨率 PNG 与 SVG，并保存 CYS 会话
 
 前置: 已安装并启动 Cytoscape (cyREST 端口1234)
-用法: python S17.调用Cytoscape绘制中药复方调控网络.py
+用法: python S17.plot_herbal_formula_network_cytoscape.py
 """
 import json
 import math

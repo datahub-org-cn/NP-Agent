@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-获取TCMSP成分.py  (增强版)
+S2.fetch_tcmsp_ingredients.py  (增强版)
 ======================
 从 TCMSP (https://www.tcmsp-e.com/) 获取 S1复方表.xlsx 中各药物的成分(分子)，
 并补充 PubChem CID、InChIKey、CAS、TPSA、RBN、同义词 等字段，另存为单独文件。
@@ -20,7 +20,7 @@
     6. 汇总写出
 
 用法:
-    python 获取TCMSP成分.py
+    python S2.fetch_tcmsp_ingredients.py
 """
 import json
 import os

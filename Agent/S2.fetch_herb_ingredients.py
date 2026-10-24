@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-获取HERB成分.py  (增强版)
+S2.fetch_herb_ingredients.py  (增强版)
 =========================
 从 HERB 2.0 (http://47.92.70.12/) 获取 S1复方表.xlsx 中各药物的成分(ingredients)，
 逐个校验(存在性/名称/分子式)，并补充 PubChem CID、PubChem 名、CAS、InChI/InChIKey、
@@ -28,7 +28,7 @@ HERB 2.0 接口:
     若个别药物标准名+别名均无法命中, 可在 SUBSTITUTE 中硬编码指定 HERB ID。
 
 用法:
-    python 获取HERB成分.py
+    python S2.fetch_herb_ingredients.py
 """
 import json
 import os

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-S8.补全GeneSymbol.py
+S8.complete_gene_symbols.py
 ====================
 为 S6.药物级靶点_TCMSP.xlsx 补全 Gene symbol。
 TCMSP 靶点数据本身不含基因名，按"靶点名(蛋白名)"映射到人类基因:
@@ -13,7 +13,7 @@ TCMSP 靶点数据本身不含基因名，按"靶点名(蛋白名)"映射到人�
 输出: S8.药物级靶点_TCMSP-补全GeneSymbol.xlsx
       (工作表: 基因映射汇总 / 靶点明细[含Gene symbol])
 
-用法: python S8.补全GeneSymbol.py
+用法: python S8.complete_gene_symbols.py
 """
 import json
 import os

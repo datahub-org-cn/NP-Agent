@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-S16.绘制Venn图.py
+S16.plot_venn_diagram.py
 =================
 绘制"去重后的药物作用 Gene symbol"与"疾病 Gene symbol"的 Venn 图。
 
@@ -12,7 +12,7 @@ S16.绘制Venn图.py
     S16.Venn图-药物vs疾病.png   —— Venn 图(含各集合与交集数量)
     S16.Venn图-药物vs疾病.xlsx  —— 交集基因(核心靶点) / 统计
 
-用法: python S16.绘制Venn图.py
+用法: python S16.plot_venn_diagram.py
 """
 import os
 import re

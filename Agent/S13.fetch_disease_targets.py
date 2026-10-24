@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-S13.获取疾病靶点.py
+S13.fetch_disease_targets.py
 ===================
 从 Open Targets Platform (公开 GraphQL API) 获取 S13疾病.xlsx 中列出的
 疾病的关联靶点(含 Gene symbol)。
@@ -19,7 +19,7 @@ S13.获取疾病靶点.py
       - 数据说明 : 疾病 / Open Targets ID / 关联靶点总数 / 含Gene symbol靶点数 / 获取日期
       - 靶点详情 : 疾病 / Gene symbol / Ensembl ID / 蛋白名 / 基因类型 / 关联评分 / novelty / 主要证据来源
 
-用法: python S13.获取疾病靶点.py
+用法: python S13.fetch_disease_targets.py
 """
 import json
 import os

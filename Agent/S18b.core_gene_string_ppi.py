@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
 """
-S18.获取STRING-PPI网络.py
+S18.fetch_string_ppi_network.py
 =========================
 调用 STRING 数据库 (https://string-db.org/) 绘制"核心靶点"的蛋白互作网络(PPI)。
 
 流程:
-    1. 读取 S16.Venn图-药物vs疾病.xlsx 的交集基因(核心靶点)
+    1. 读取 S19.核心基因列表.txt 的交集基因(核心靶点)
     2. get_string_ids 校验映射, 仅保留 preferredName 与输入基因一致的条目
        (STRING 别名表会把 VEGFA->COL18A1、VDR->CYP27B1 错配; lncRNA/miRNA 无蛋白映射,
         记录到"排除基因"并剔除)
@@ -16,10 +16,10 @@ S18.获取STRING-PPI网络.py
        (STRING 图片接口不支持按 escore 过滤)
 
 用法:
-    python S18.获取STRING-PPI网络.py --score 900 --tag score900
-    python S18.获取STRING-PPI网络.py --score 700 --tag score700
-    python S18.获取STRING-PPI网络.py --score 900 --escore --tag score900_exp
-    python S18.获取STRING-PPI网络.py --score 700 --escore --tag score700_exp
+    python S18.fetch_string_ppi_network.py --score 900 --tag score900
+    python S18.fetch_string_ppi_network.py --score 700 --tag score700
+    python S18.fetch_string_ppi_network.py --score 900 --escore --tag score900_exp
+    python S18.fetch_string_ppi_network.py --score 700 --escore --tag score700_exp
 """
 import argparse
 import json
@@ -31,8 +31,7 @@ from collections import Counter, defaultdict
 
 STRING = "https://string-db.org/api"
 SPECIES = 9606
-S16 = "S16.Venn图-药物vs疾病.xlsx"
-S14 = "S14.全部疾病GeneSymbol-纳入.xlsx"
+CORE_TXT = "S19.核心基因列表.txt"
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
 CYTO = "http://127.0.0.1:1234/v1"
 
@@ -62,31 +61,10 @@ def http_tsv_post(endpoint, params):
         return r.read().decode("utf-8", "replace")
 
 
-def read_core_genes(path):
-    from openpyxl import load_workbook
-    wb = load_workbook(path, read_only=True, data_only=True)
-    ws = wb["交集基因(核心靶点)"]
-    genes = [str(r[0]).strip() for r in ws.iter_rows(min_row=2, values_only=True) if r[0]]
-    wb.close()
+def read_core_genes_txt(path):
+    with open(path, "r", encoding="utf-8") as f:
+        genes = [line.strip() for line in f if line.strip()]
     return genes
-
-
-def rank_by_disease_score(genes, path=S14):
-    """按 S14 疾病相关性评分降序排列；同分时按基因名稳定排序。"""
-    from openpyxl import load_workbook
-    scores = {}
-    if os.path.exists(path):
-        wb = load_workbook(path, read_only=True, data_only=True)
-        ws = wb["GeneSymbol汇总"]
-        for row in ws.iter_rows(min_row=2, values_only=True):
-            if not row or not row[0]:
-                continue
-            try:
-                scores[str(row[0]).strip().upper()] = float(row[3] or 0)
-            except (TypeError, ValueError):
-                scores[str(row[0]).strip().upper()] = 0.0
-        wb.close()
-    return sorted(genes, key=lambda g: (-scores.get(g.upper(), 0.0), g))
 
 
 def resolve_string_ids(genes):
@@ -304,19 +282,13 @@ def main():
     ap.add_argument("--score", type=int, default=400, help="STRING required_score (默认400)")
     ap.add_argument("--escore", action="store_true", help="仅保留实验证据边(escore>0)")
     ap.add_argument("--tag", default="", help="输出文件名后缀, 如 score900 / score900_exp")
-    ap.add_argument("--max-input", type=int, default=2000,
-                    help="STRING 单次输入上限；超出时按 S14 疾病相关性评分取前N个")
     args = ap.parse_args()
 
-    if not os.path.exists(S16):
+    if not os.path.exists(CORE_TXT):
         print(f"错误: 找不到 {S16}")
         sys.exit(1)
-    genes_total = read_core_genes(S16)
+    genes_total = read_core_genes_txt(CORE_TXT)
     print(f"核心靶点数: {len(genes_total)}")
-
-    if args.max_input > 0 and len(genes_total) > args.max_input:
-        genes_total = rank_by_disease_score(genes_total)[:args.max_input]
-        print(f"STRING接口限额: 按疾病相关性评分选取前 {len(genes_total)} 个核心靶点用于PPI")
 
     valid, excluded = resolve_string_ids(genes_total)
     print(f"正确映射: {len(valid)}; 排除: {len(excluded)}")
@@ -337,8 +309,8 @@ def main():
     isolated = [g for g in valid if g not in nodes]
     print(f"网络中节点: {len(nodes)}; 游离节点(已去除): {len(isolated)}")
 
-    xlsx_out = f"S18.STRING-PPI-{tag}.xlsx"
-    png_out = f"S18.STRING-PPI-{tag}.png"
+    xlsx_out = f"S18b.核心基因STRING-PPI-{tag}.xlsx"
+    png_out = f"S18b.核心基因STRING-PPI-{tag}.png"
     write_xlsx(xlsx_out, edges, nodes, excluded, len(genes_total), len(valid), isolated)
 
     # 图片只提交"有边"的基因, 彻底去除游离节点

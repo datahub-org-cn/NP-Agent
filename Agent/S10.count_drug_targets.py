@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-S10.统计药物靶点数.py
+S10.count_drug_targets.py
 ====================
 统计每个药物(复方中的每味药)的【药物级靶点】与【成分级靶点】数量，重复靶点按
 Gene symbol 去重（无基因名的按靶点ID去重）。
@@ -15,7 +15,7 @@ Gene symbol 去重（无基因名的按靶点ID去重）。
       药物 / 药物级靶点数(去重) / 其中HERB / 其中TCMSP /
       成分级靶点数(去重) / 其中HERB / 其中TCMSP / 靶点总数(去重)
 
-用法: python S10.统计药物靶点数.py
+用法: python S10.count_drug_targets.py
 """
 import os
 import re

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-S5.成分合并去重.py
+S5.merge_deduplicate_ingredients.py
 ==================
 把 S4 去除假阳性后的两个"纳入"表合并为【一张】最终表 S5.最终纳入.xlsx，
 并按化合物身份做全局去重。
@@ -21,7 +21,7 @@ S5.成分合并去重.py
         匹配依据 / 溯源结果
 
 用法:
-    python S5.成分合并去重.py
+    python S5.merge_deduplicate_ingredients.py
 """
 import re
 from collections import Counter, defaultdict

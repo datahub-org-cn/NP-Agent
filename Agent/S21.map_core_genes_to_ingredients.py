@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-S21.核心基因-成分对应.py
+S21.map_core_genes_to_ingredients.py
 ========================
 给出每个核心基因(S19)对应的成分列表：
 即 S5 最终纳入成分中，其成分级靶点(数据库S7/S9 + 预测S11)命中该核心基因的成分。
@@ -18,7 +18,7 @@ S21.核心基因-成分对应.py
     S21.核心基因-成分对应.xlsx
     (工作表: 基因-成分明细 / 核心基因成分汇总 / 成分-核心基因汇总)
 
-用法: python S21.核心基因-成分对应.py
+用法: python S21.map_core_genes_to_ingredients.py
 """
 import os
 import sys

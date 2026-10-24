@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-S12.合并GeneSymbol去重.py
+S12.merge_deduplicate_gene_symbols.py
 ========================
 汇总数据库靶点(S6/S7/S8/S9)与预测靶点(S11)的全部 Gene symbol 并去重,
 供后续 Venn(核心靶点)与调控网络共同使用:
@@ -14,7 +14,7 @@ S12.合并GeneSymbol去重.py
 输出: S12.全部GeneSymbol汇总.xlsx
     (工作表: GeneSymbol汇总[去重后] / 来源统计)
 
-用法: python S12.合并GeneSymbol去重.py
+用法: python S12.merge_deduplicate_gene_symbols.py
 """
 import os
 import re

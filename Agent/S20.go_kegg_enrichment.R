@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
-# S20.GO-KEGG富集.R
+# S20.go_kegg_enrichment.R
 # =================
 # 对核心基因(默认 S19.核心基因列表.txt) 做 GO(BP/CC/MF) 与 KEGG 富集分析
 # 依赖: R + clusterProfiler, org.Hs.eg.db, enrichplot, ggplot2, openxlsx
 #
 # 用法:
-#   Rscript S20.GO-KEGG富集.R [--genes 基因列表.txt] [--prefix S20] [--pvalue 0.05]
+#   Rscript S20.go_kegg_enrichment.R [--genes 基因列表.txt] [--prefix S20] [--pvalue 0.05]
 #                            [--qvalue 0.05] [--bg 背景基因.txt]
 # 背景: 默认使用 org.Hs.eg.db 全部基因; 可用 --bg 指定更保守背景(如 PPI 网络基因)
 # 输出: {prefix}.GO-KEGG富集.xlsx + 气泡图/柱状图 PNG

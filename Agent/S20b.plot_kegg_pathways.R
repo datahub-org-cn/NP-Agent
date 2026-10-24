@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# S20b.KEGG通路图.R
+# S20b.plot_kegg_pathways.R
 # 对 S20 富集得到的显著 KEGG 通路, 用 pathview 绘制通路图并高亮核心基因
 suppressMessages({
   library(clusterProfiler); library(org.Hs.eg.db); library(pathview)

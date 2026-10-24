@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-S7.获取成分级靶点_TCMSP.py
+S7.fetch_tcmsp_ingredient_targets.py
 ==========================
 从 TCMSP 数据库获取 S4 纳入成分的【成分级靶点】。
 TCMSP 分子页 molecule.php?qn=<molecule_ID> 内嵌 var tar (靶点数组)。
@@ -8,7 +8,7 @@ TCMSP 分子页 molecule.php?qn=<molecule_ID> 内嵌 var tar (靶点数组)。
 输入: S4.TCMSP成分表-纳入.xlsx (工作表: 纳入成分)
 输出: S7.成分级靶点_TCMSP.xlsx (工作表: 成分汇总 / 靶点明细)
 
-用法: python S7.获取成分级靶点_TCMSP.py
+用法: python S7.fetch_tcmsp_ingredient_targets.py
 """
 import json
 import os

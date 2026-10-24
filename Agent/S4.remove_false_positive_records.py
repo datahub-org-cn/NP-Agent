@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-S4.去除假阳性数据.py
+S4.remove_false_positive_records.py
 ====================
 对 S3 筛选后的"纳入成分"做假阳性排查(溯源验证):
 
@@ -28,7 +28,7 @@ S4.去除假阳性数据.py
     cashe/pubchem_cache.json  (PubChem 查询缓存, 重复运行不重复请求)
 
 用法:
-    python S4.去除假阳性数据.py
+    python S4.remove_false_positive_records.py
 """
 import json
 import os

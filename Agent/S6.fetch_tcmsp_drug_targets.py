@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-S6.获取药物级靶点_TCMSP.py
+S6.fetch_tcmsp_drug_targets.py
 ==========================
 从 TCMSP 数据库获取复方中每味药的【药物级靶点】。
 以 S4.TCMSP成分表-纳入.xlsx 中该药物的最终纳入成分为准，
@@ -9,7 +9,7 @@ S6.获取药物级靶点_TCMSP.py
 输入: S4.TCMSP成分表-纳入.xlsx (工作表: 纳入成分)
 输出: S6.药物级靶点_TCMSP.xlsx (工作表: 药物汇总 / 靶点明细)
 
-用法: python S6.获取药物级靶点_TCMSP.py
+用法: python S6.fetch_tcmsp_drug_targets.py
 """
 import json
 import os

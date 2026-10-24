@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-S19.核心基因筛选.py
+S19.select_core_genes.py
 ===================
 从 STRING PPI 网络（S18 输出）中筛选"核心基因"。
 
@@ -20,8 +20,8 @@ S19.核心基因筛选.py
     S19.核心基因子网络.png (Cytoscape 渲染, 若可用)
 
 用法:
-    python S19.核心基因筛选.py
-    python S19.核心基因筛选.py --input S18.STRING-PPI-score900.xlsx --alpha-top 0.15
+    python S19.select_core_genes.py
+    python S19.select_core_genes.py --input S18.STRING-PPI-score900.xlsx --alpha-top 0.15
 """
 import argparse
 import json

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-S11.获取预测靶点_SwissTargetPrediction.py
+S11.fetch_swisstargetprediction_targets.py
 =========================================
 对"靶点总数<100"的药物，取其 S5.最终纳入.xlsx 中的成分，
 用 SwissTargetPrediction (https://swisstargetprediction.ch/) 按 SMILES
@@ -26,9 +26,9 @@ S11.获取预测靶点_SwissTargetPrediction.py
     cashe/stp_predictions.json (断点续跑)
 
 用法:
-    python S11.获取预测靶点_SwissTargetPrediction.py
-    python S11.获取预测靶点_SwissTargetPrediction.py --limit 3      # 只预测前3个SMILES
-    python S11.获取预测靶点_SwissTargetPrediction.py --drugs 水蛭   # 只处理指定药物
+    python S11.fetch_swisstargetprediction_targets.py
+    python S11.fetch_swisstargetprediction_targets.py --limit 3      # 只预测前3个SMILES
+    python S11.fetch_swisstargetprediction_targets.py --drugs 水蛭   # 只处理指定药物
 """
 import json
 import os

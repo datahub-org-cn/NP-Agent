@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-S3.筛选活性成分-DL-OB-Lipinski.py  (合并版)
+S3.screen_active_ingredients.py  (合并版)
 =========================================
 将原两步筛选合并为一步:
     原 S3.1: OB≥30% 且 DL≥0.18
@@ -21,7 +21,7 @@ S3.筛选活性成分-DL-OB-Lipinski.py  (合并版)
     S3.TCMSP成分表-DL-OB-Lipinski.xlsx   (工作表: 药物汇总 / 筛选明细 / 纳入成分)
 
 用法:
-    python S3.筛选活性成分-DL-OB-Lipinski.py
+    python S3.screen_active_ingredients.py
 """
 import os
 import sys

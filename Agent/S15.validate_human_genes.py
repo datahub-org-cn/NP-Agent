@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-S15.人源基因校验.py
+S15.validate_human_genes.py
 ===================
 校验药物靶点 Gene symbol (S12) 与疾病靶点 Gene symbol (S14)
 是否为【人源基因】(Homo sapiens)。
@@ -19,7 +19,7 @@ S15.人源基因校验.py
     S15.人源基因校验.xlsx
     (工作表: 药物靶点校验 / 疾病靶点校验 / 非人源基因 / 统计)
 
-用法: python S15.人源基因校验.py
+用法: python S15.validate_human_genes.py
 """
 import gzip
 import io as _io

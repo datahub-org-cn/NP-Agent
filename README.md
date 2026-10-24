@@ -4,7 +4,7 @@
 
 ## 仓库内容
 
-- `Agent/`：保留原始文件名和相对路径的 S1–S21 流程文件。
+- `Agent/`：S1–S21 流程文件；脚本采用英文文件名，其余文件名和相对路径保持不变。
 - [研究说明](Agent/研究说明.md)：研究边界、参数、结果统计及文件索引。
 - `requirements.txt`：从 Python 源码导入项整理的第三方依赖，未锁定版本。
 
@@ -40,10 +40,10 @@ S17 绘图需要运行 Cytoscape，并使 cyREST 在 `http://127.0.0.1:1234` 可
 
 ```sh
 cd Agent
-python "S16.绘制Venn图.py"
-Rscript "S20.GO-KEGG富集.R"
-Rscript "S20b.KEGG通路图.R"
-python "S21.核心基因-成分对应.py"
+python "S16.plot_venn_diagram.py"
+Rscript "S20.go_kegg_enrichment.R"
+Rscript "S20b.plot_kegg_pathways.R"
+python "S21.map_core_genes_to_ingredients.py"
 ```
 
 以上展示单步调用方式，并非从头执行的完整命令列表。各脚本的输入、输出和可选参数见脚本头部。仓库保留已有结果，重新运行可能覆盖同名输出。联网步骤依赖上游数据库的可用性与接口，重新查询所得结果可能随数据库更新发生变化。
