@@ -1,5 +1,7 @@
 # NP-Agent
 
+Version **0.2026.11.30**. [Tagged release and source ZIP](https://github.com/datahub-org-cn/NP-Agent/releases/tag/0.2026.11.30)
+
 NP-Agent organizes network-pharmacology analyses into numbered Python and R
 stages. This revised package separates the software license from the licenses
 and access conditions of external data.
