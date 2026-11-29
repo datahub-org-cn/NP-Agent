@@ -1,63 +1,92 @@
 # NP-Agent
 
-网络药理学分析流程，包含 Python / R 分步脚本，以及逍遥丸干预抑郁障碍案例的输入、分析结果和图表。
+NP-Agent organizes network-pharmacology analyses into numbered Python and R
+stages. This revised package separates the software license from the licenses
+and access conditions of external data.
 
-## 仓库内容
+See the [reproducibility guide](reproducibility/README.md) for the locked Python and R environments, fresh-checkout checks and offline reproduction of the 480 shared genes and 44 core targets. [Database provenance](reproducibility/DATA_SOURCES.md) records which snapshots and query dates can be traced.
 
-- `Agent/`：S1–S21 流程文件；脚本采用英文文件名，其余文件名和相对路径保持不变。
-- [研究说明](Agent/研究说明.md)：研究边界、参数、结果统计及文件索引。
-- `requirements.txt`：从 Python 源码导入项整理的第三方依赖，未锁定版本。
+Use the [workflow driver and second-case walkthrough](WORKFLOW.md) to run a single formulation and disease into a new output directory. The guide includes stage dependencies, per-stage JSON records, and instructions for linking follow-up runs, comparing driver parameters and saving a researcher's instruction.
 
-| 阶段 | 内容 |
-| --- | --- |
-| S1–S5 | 复方输入、HERB / TCMSP 成分获取、活性筛选、假阳性排除和去重 |
-| S6–S12 | 药物与成分靶点、Gene Symbol 补全、预测靶点和汇总 |
-| S13–S16 | 疾病靶点、GeneCards 合并、人源校验和药物–疾病交集 |
-| S17–S19 | Cytoscape 调控网络、STRING PPI 和核心基因筛选 |
-| S20 / S20b | GO / KEGG 富集与通路图绘制 |
-| S21 | 核心基因与成分对应 |
+The [minimal end-to-end example](WORKFLOW.md#minimal-end-to-end-example-with-verification) provides the command, expected outputs and checks. The [Xiaoyao–insomnia application](examples/insomnia/README.md) changes the disease and runs through target ranking. The [target-prioritization guide](TARGET_PRIORITIZATION.md) explains the S19 coefficients and thresholds. [Screening sensitivity results](STUDY_NOTES.md#reanalysis-of-screening-choices) compare the cutoff and missing-data choices.
 
-## 环境准备
+## Running a stage
 
-安装 Python 3 和依赖：
+Read the [English study notes](STUDY_NOTES.md) for the example inputs, thresholds and archived results. The [filename guide](FILENAMES.md) maps the names read and written by the scripts to their English meanings. Keep those names and the worksheet labels when preparing a working copy.
+
+From the package directory, inspect a stage before running it:
 
 ```sh
-python -m pip install -r requirements.txt
+python S14.merge_disease_gene_symbols.py --help
+python S19.select_core_genes.py --help
+Rscript S20.go_kegg_enrichment.R --help
 ```
 
-富集分析需要 R。在 R 中安装所需包：
+For analysis, run the selected script with its input files in the working directory. Python workbook stages use openpyxl. S16 also uses matplotlib and matplotlib-venn, and S19 uses NetworkX. S17 rendering requires a running Cytoscape instance. The R enrichment stage uses clusterProfiler, org.Hs.eg.db, enrichplot, ggplot2 and openxlsx. The pathway renderer also uses pathview and readxl.
 
-```r
-install.packages(c("BiocManager", "ggplot2", "openxlsx", "readxl"))
-BiocManager::install(c("clusterProfiler", "org.Hs.eg.db", "enrichplot", "pathview"))
-```
+## Using a coding agent
 
-S17 绘图需要运行 Cytoscape，并使 cyREST 在 `http://127.0.0.1:1234` 可访问。其他涉及 Cytoscape 的步骤请参照脚本头部说明。
+Open this package in a coding-agent workspace and follow [AGENTS.md](AGENTS.md) for stage dependencies, working copies and provenance. The [recorded Section 3 example](examples/threshold/SESSION.md) shows the researcher's request, the executed threshold comparison, its outputs and the command for repeating it on authorized local inputs.
 
-## 运行方式
+## Software license
 
-先进入 `Agent` 目录，按步骤编号执行相应脚本；同一步骤的 HERB 与 TCMSP 脚本分别处理各自的数据来源。输入表包括 `S1复方表.xlsx`、`S13疾病.xlsx` 和 `S14.GeneCards.csv`。
+The original NP-Agent source code and software documentation are distributed
+under the [MIT License](LICENSE) (SPDX: `MIT`), an
+[OSI-approved software license](https://opensource.org/license/mit).
+The Python and R source files carry an SPDX license identifier. The MIT grant
+does not relicense third-party databases, downloaded records, database-derived
+tables, images, caches, or third-party software dependencies.
 
-```sh
-cd Agent
-python "S16.plot_venn_diagram.py"
-Rscript "S20.go_kegg_enrichment.R"
-Rscript "S20b.plot_kegg_pathways.R"
-python "S21.map_core_genes_to_ingredients.py"
-```
+## Data included in this revision
 
-以上展示单步调用方式，并非从头执行的完整命令列表。各脚本的输入、输出和可选参数见脚本头部。仓库保留已有结果，重新运行可能覆盖同名输出。联网步骤依赖上游数据库的可用性与接口，重新查询所得结果可能随数据库更新发生变化。
+- `S1复方表.xlsx`: author-prepared eight-material formulation input.
+- `S13疾病.xlsx`: author-prepared disease input, `MONDO_0002050`.
+- `S13.疾病靶点.xlsx`: Open Targets disease associations, retained under the
+  provider's CC0 1.0 dedication, independently of the software's MIT license.
 
-## 收录范围与验证
+The first two input files are provided under CC BY 4.0; credit the NP-Agent
+contributors and cite the accompanying manuscript. No blanket CC BY 4.0 or
+MIT license is applied to third-party data. See [DATA_LICENSES.md](DATA_LICENSES.md)
+for the source-specific terms, attribution, and distribution decisions.
 
-本次上传收录 S1–S21 的脚本、配套表格、结果图、Cytoscape 会话、布局说明及研究说明。缓存目录 `cashe/`、Python 缓存、论文 HTML、测试报告、参考模板、旧失眠检索文件和可由 S20b 生成的 KEGG 底图 / XML 未收录。
+GeneCards exports, HERB extracts, mixed-source intermediate tables, downstream
+case outputs, downloaded pathway material, and query caches are not bundled in
+this revision. TCMSP extracts are also omitted from this distribution; TCMSP's
+ODbL/DbCL terms, including applicable attribution and share-alike requirements,
+remain distinct from the MIT license on the scripts. Omitting an output here
+does not imply that every contributing source prohibits its redistribution.
 
-上传前检查了 Python 脚本语法，并逐文件核对复制内容；未重新执行联网采集、Cytoscape 绘图或 R 富集分析。案例结果说明见原始研究说明。
+## Obtain data before running the analysis
 
-## 许可证
+Follow [DATA_ACQUISITION.md](DATA_ACQUISITION.md), including the GeneCards manual
+export instructions and the expected local filename and columns. Run the
+analysis only with access and usage rights appropriate to each source. A public
+endpoint or a working script does not by itself authorize automated access.
+The optional SwissTargetPrediction automation requires provider authorization
+consistent with its terms; no predictions from that step are required for the
+reported case.
 
-除另有说明外，本项目贡献者拥有权利的原创代码、文档及图表采用 [Creative Commons Attribution 4.0 International（CC BY 4.0）](https://creativecommons.org/licenses/by/4.0/) 许可。许可全文见 [LICENSE](LICENSE)。
+The analytical scripts retain their existing filenames and processing rules.
+Removing the archived data means that the full workflow cannot run immediately
+from this package alone. Exact reconstruction of the historical 480-gene and
+44-target results requires the same lawfully obtained source snapshots;
+queries to current databases may produce different results. The manuscript's
+reported numerical checks concern the authors' retained local archive.
 
-使用或分发上述材料时，请保留作者及贡献者的署名和已有版权声明，注明 [NP-Agent 仓库](https://github.com/datahub-org-cn/NP-Agent)及许可证链接，并标明所作修改。
+## Local files and public distribution
 
-第三方数据库内容、软件依赖及其他第三方材料仍受各自的许可证或使用条款约束；本项目的许可不授予超出项目贡献者所拥有权利范围的权限。
+The `.gitignore` excludes database exports, caches, and regenerated outputs by
+default, while allowing the three explicitly reviewed workbooks above.
+Ignoring a filename does not remove any copy already committed to Git. Before
+publishing a revised release, remove previously tracked restricted files and
+review tags, release assets, and repository history separately. No historical
+GitHub commit or remote release is changed by this local revision.
+
+## 中文说明
+
+代码及原创软件文档采用 MIT 许可；第三方数据不因存放在本目录中而转为 MIT
+或 CC BY 4.0。作者编制的两个输入表采用 CC BY 4.0，保留的 Open Targets
+表遵循其原有 CC0 1.0 条款。GeneCards 导出、未确认再分发授权的 HERB
+数据以及混合来源的分析结果已从修订分发目录移出。请先阅读数据许可说明和
+获取指南，再在具有相应权限的本地工作区中运行脚本。研究说明中的数量属于
+历史归档分析，不能据此保证重新查询实时数据库时得到相同结果。

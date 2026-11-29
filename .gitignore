@@ -1,11 +1,33 @@
+# Local database exports, downloaded content, and generated analysis outputs.
+# This does not remove files already tracked by Git or present in old releases.
+*.csv
+*.tsv
+*.xlsx
+*.xls
+*.json
+*.gz
+*.zip
+*.png
+*.jpg
+*.jpeg
+*.svg
+*.xml
+*.cys
+*.pdf
+*.html
+S19.核心基因列表.txt
+cashe/
 __pycache__/
 *.py[cod]
-.venv/
-venv/
-.env
-.env.*
-cashe/
-cache/
-.Rhistory
-.RData
-~$*
+.DS_Store
+
+# Only these reviewed input / single-source data workbooks are bundled.
+!S1复方表.xlsx
+!S13疾病.xlsx
+!S13.疾病靶点.xlsx
+
+# Public provenance only (no source records or gene lists).
+!examples/threshold/recorded-run.json
+
+# Public counts and digests for the archived verification case.
+!reproducibility/case-reference.json

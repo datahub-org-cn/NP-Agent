@@ -1,4 +1,6 @@
-openpyxl
-matplotlib
-matplotlib-venn
-networkx
+# Direct Python dependencies of the stage scripts (revision environment, Python 3.12.16).
+# The complete tested macOS arm64 build is in reproducibility/python-osx-arm64.lock.
+openpyxl==3.1.5
+matplotlib==3.11.2
+matplotlib-venn==1.1.2
+networkx==3.7
