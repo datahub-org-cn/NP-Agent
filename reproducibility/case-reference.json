@@ -1,0 +1,23 @@
+{
+  "inputs": {
+    "S12.全部GeneSymbol汇总.xlsx": "bc76b38c183907b0e7a4c319ca8e140a7df61765f3a7064f87f89ac3cd8ec570",
+    "S13.疾病靶点.xlsx": "031d5d25b869584de62c88083b4327feffe7e8bbb005e222c559a6799cc03a21",
+    "S14.GeneCards.csv": "c5e1908a6e3337e9a3084776c346e17a1cac73449f1be09c1126077b37164008",
+    "S18.STRING-PPI-score700.xlsx": "6a769d809258364076ae67b746c3e38e848d96277222d6a81fd7336e671756af",
+    "cashe/Homo_sapiens.gene_info.gz": "66c5d554b1b476cbd623ca8d9de9a62723c1bcf5882e1e343e9b36f87a225877"
+  },
+  "results": {
+    "Open Targets": {
+      "count": 652,
+      "sha256": "b60448e76052e783274f3c5960368d0ca3fd8c469607c0db324c572e0e1153d7"
+    },
+    "intersection": {
+      "count": 480,
+      "sha256": "dfce9b7e9f1288ac84f06a61da07721e1b0bfd74f28426cbcdcb59beb3369048"
+    },
+    "core targets": {
+      "count": 44,
+      "sha256": "f6f49d6cf6ef3314f621064d10b0fb174b92a01a3cce236971b4dca94e094575"
+    }
+  }
+}

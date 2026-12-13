@@ -1,0 +1,22 @@
+# NP-Agent Python runtime packages for CPython 3.12 (revision interpreter 3.12.16).
+# From the project root, use an active virtual environment and run python -m pip install -r requirements.txt.
+
+# Imported by the workflow
+matplotlib==3.11.2
+matplotlib-venn==1.1.2
+networkx==3.7
+openpyxl==3.1.5
+
+# Required by the packages above
+contourpy==1.4.0
+cycler==0.12.1
+et-xmlfile==2.0.0
+fonttools==4.69.1
+kiwisolver==1.5.1
+numpy==2.5.5
+packaging==26.4
+pillow==13.0.0
+pyparsing==3.3.3
+python-dateutil==4.0.0
+scipy==1.18.1
+tzdata==2026.6

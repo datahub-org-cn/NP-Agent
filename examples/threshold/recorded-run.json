@@ -1,0 +1,61 @@
+{
+  "started_utc": "2026-11-29T20:59:19.219381+00:00",
+  "inputs_sha256": {
+    "S12.全部GeneSymbol汇总.xlsx": "bc76b38c183907b0e7a4c319ca8e140a7df61765f3a7064f87f89ac3cd8ec570",
+    "S13.疾病靶点.xlsx": "031d5d25b869584de62c88083b4327feffe7e8bbb005e222c559a6799cc03a21",
+    "S14.GeneCards.csv": "c5e1908a6e3337e9a3084776c346e17a1cac73449f1be09c1126077b37164008"
+  },
+  "code_sha256": {
+    "compare.py": "f14db52ae30cd02c7fbc72e21cfed5a162e197cd1bf95a40aed226288732e0de",
+    "S14.merge_disease_gene_symbols.py": "e5a841413dcbcb674c8b895f40f32c37c319a0541d52f1debf43deacafd9b84c",
+    "S16.plot_venn_diagram.py": "abc32305b586b869ccd0eb93aa3e23cd9902312102f1b73d985f4b8beeb704c6"
+  },
+  "python": "3.9.6",
+  "packages": {
+    "openpyxl": "3.1.5",
+    "matplotlib": "3.9.4",
+    "matplotlib-venn": "1.1.2"
+  },
+  "runs": [
+    {
+      "cutoff": 30,
+      "commands": [
+        [
+          "S14.merge_disease_gene_symbols.py",
+          "--gc-cutoff",
+          "30"
+        ],
+        [
+          "S16.plot_venn_diagram.py"
+        ]
+      ],
+      "intersection": 510,
+      "outputs_sha256": {
+        "S14.全部疾病GeneSymbol-纳入.xlsx": "c179fd4a62b6aaface88468d5c3c147eb4b28413b6ef2efc4af0878cbf576e22",
+        "S16.Venn图-药物vs疾病.png": "4ac6f9091b3b8df7e579ad3932540f87ce223f0c2fa9d9ff8d662f03772b2ad0",
+        "S16.Venn图-药物vs疾病.xlsx": "ac84393ee853c679d29e8e1f4e566fe137d8b89ac5b740444354667b73a350bd"
+      }
+    },
+    {
+      "cutoff": 31,
+      "commands": [
+        [
+          "S14.merge_disease_gene_symbols.py",
+          "--gc-cutoff",
+          "31"
+        ],
+        [
+          "S16.plot_venn_diagram.py"
+        ]
+      ],
+      "intersection": 480,
+      "outputs_sha256": {
+        "S14.全部疾病GeneSymbol-纳入.xlsx": "2acaf75fd17f52bf21dddc237c18497995637fb194f838fad13faaa8a66c14c5",
+        "S16.Venn图-药物vs疾病.png": "5b8ab7167e3ea09ec8257bbc45bcd316022272a6da0cc65bf8d2857e0fc6ed5c",
+        "S16.Venn图-药物vs疾病.xlsx": "859849e853b0154c71c4ba506ab37a9d1f8efacbbede630d5b9d23ce06e8b7e8"
+      }
+    }
+  ],
+  "status": "complete",
+  "finished_utc": "2026-11-29T20:59:20.814547+00:00"
+}
